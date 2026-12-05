@@ -46,10 +46,11 @@ ENTITIES = {
         "Draft key: chamber_id. Business: court + chamber name (UNIQUE in draft).",
         "chamber_id, chamber_name: Plan §8 UNIQUE (court_id, chamber_name). specialization: Plan §6.2 (“a chamber inside a court with a given specialization”)."),
     "Panel": ("Panel", "court", 4, 2, [
-        ("ID", "panel_id", ""), ("U*", "panel_no", "+ chamber (D-O12)")],
+        ("ID", "panel_id", ""), ("U*", "panel_no", "+ chamber (D-O12)"),
+        ("", "formed_on", "proposed; panel term"), ("", "dissolved_on", "proposed; panel term")],
         "One bench of judges formed in one chamber. It belongs to no single case (CQ4).",
-        "Draft key: panel_id. Business: chamber + panel number. §6.2 calls the number artificial; a UNIQUE pair is proposed (D-O12).",
-        "panel_id: Plan §8. panel_no: Plan §6.2 (panel number within the chamber), D-O12."),
+        "Draft key: panel_id. Business: chamber + panel number. §6.2 calls the number artificial; a UNIQUE pair is proposed (D-O12). Panel term dates are a working proposal (C-5).",
+        "panel_id: Plan §8. panel_no: Plan §6.2 (panel number within the chamber), D-O12. formed_on / dissolved_on: proposed from Plan §6.2 wording that a panel is formed for a period; team confirmation needed (C-5)."),
     "PM": ("Panel Membership", "court", 4, 3, [
         ("ID", "panel_id", "via R4"), ("ID", "judge_id", "via R5"), ("", "is_presiding", "exactly one per panel (BR2)")],
         "One judge's seat on one panel, flagged if that judge presides.",
@@ -58,8 +59,8 @@ ENTITIES = {
     "Judge": ("Judge", "court", 4, 4, [
         ("ID", "party_id", "via R10"), ("U", "judge_code", ""), ("", "appointed_on", ""), ("", "retired_on", "")],
         "A person in the judicial capacity, with an appointment date. It says who is a judge, not where they sat.",
-        "Draft key: party_id. Business: judge code and registration number (§6.2).",
-        "party_id, appointed_on, retired_on: Plan §8 (CHECK retired_on > appointed_on). judge_code: Plan §6.2, §11.1 Q3. See conflict C-4 on the registration number."),
+        "Draft key: party_id. Business identifier: judge_code. Registration number is assigned to Lawyer in this working baseline (C-4).",
+        "party_id, appointed_on, retired_on: Plan §8 (CHECK retired_on > appointed_on). judge_code: Plan §6.2, §11.1 Q3. C-4: Analysis v4 wording is superseded for this working baseline."),
     "Lawyer": ("Lawyer", "party", 0, 4, [
         ("ID", "party_id", "via R11"), ("U", "bar_no", "")],
         "A person in the capacity of legal representative, optionally belonging to a firm.",
@@ -82,10 +83,11 @@ ENTITIES = {
         "party_id, registration_no: Plan §8. org_name: Plan §9 (participant_name), v4 §1.2 example."),
     "CourtCase": ("Court Case", "case", 2, 1, [
         ("ID", "case_id", ""), ("U", "case_number", ""), ("", "title", ""), ("", "filing_date", ""),
+        ("", "closed_date", "proposed; nullable (BR8)"),
         ("", "case_type", "L1 (D-O8)")],
         "One matter filed before one chamber. A case is the standing matter; a hearing is one sitting within it.",
         "Draft key: case_id. Business: case_number (UNIQUE in draft).",
-        "case_id, case_number: Plan §8. title, filing_date: Plan §9 raw form A. case_type: lookup L1 (Plan §8), drawn as attribute per D-O8."),
+        "case_id, case_number: Plan §8. title, filing_date: Plan §9 raw form A. closed_date: working decision for BR8 (nullable for open cases). case_type: lookup L1 (Plan §8), drawn as attribute per D-O8."),
     "CaseLink": ("Case Link", "case", 2, 0, [
         ("ID", "from_case_id", "via R7 (source)"), ("ID", "to_case_id", "via R8 (target)"),
         ("ID", "link_type", "APPEAL | RETRIAL | MERGE | SPLIT"), ("", "link_date", "")],
@@ -110,15 +112,16 @@ ENTITIES = {
         "hearing_id, scheduled_at, status, hearing_outcome: Plan §11.3 (hearing DDL). Outcome is lookup L2, drawn as attribute per D-O8."),
     "HP": ("Hearing Postponement", "proc", 3, 0, [
         ("ID", "hearing_id", "via R20"), ("ID", "postponement_no", ""), ("", "postponed_from", ""),
-        ("", "new_date", "proposed – D-O10 open"), ("", "reason", ""), ("", "decision_date", "")],
+        ("", "new_date", "working decision D-O10"), ("", "reason", ""), ("", "decision_date", "")],
         "One deferral of one hearing, with a date and a reason. A hearing postponed three times has three records, not a counter.",
         "Draft key: (hearing_id, postponement_no).",
-        "hearing_id, postponement_no: Plan §8. postponed_from, reason: Plan §9 raw form B. decision_date: Plan §6.1 Q10 (reason and decision date). new_date: v4 CQ13 and D-O10 (“the date moved from, the new date, the reason and the decision date”), drawn as a proposal only; D-O10 is open (Persons 3, 4)."),
+        "hearing_id, postponement_no: Plan §8. postponed_from, reason: Plan §9 raw form B. decision_date: Plan §6.1 Q10. new_date: v4 CQ13 and D-O10; selected working rule, team confirmation pending."),
     "Doc": ("Document", "proc", 2, 2, [
-        ("ID", "document_id", ""), ("", "title", ""), ("", "document_type", "L3 (D-O8)")],
+        ("ID", "document_id", ""), ("U*", "document_no", "unique within case (C-6)"),
+        ("", "title", ""), ("", "document_type", "L3 (D-O8)")],
         "One filing in one case, made by one participant of that case, with its own confidentiality level.",
-        "Draft key: document_id. Business: document number (§6.2).",
-        "document_id: Plan §8. title: Plan §11.1 Q6 output. document_type: lookup L3, drawn as attribute per D-O8. See conflict C-6 on the document number."),
+        "Draft key: document_id. Proposed business identifier: (case_id, document_no), pending confirmation (C-6).",
+        "document_id: Plan §8. document_no: proposed separate court filing number from Plan §6.2 and v4 §3.1; proposed unique within a case (C-6). title: Plan §11.1 Q6 output. document_type: lookup L3, drawn as attribute per D-O8."),
     "DV": ("Document Version", "proc", 2, 3, [
         ("ID", "document_id", "via R23"), ("ID", "version_no", "")],
         "One numbered revision of one document, created by one person.",
@@ -141,10 +144,10 @@ ENTITIES = {
         "Draft key: confidentiality_level_id. Business: rank_no (unique).",
         "confidentiality_level_id, rank_no: Plan §8. level codes and ranks: Plan §3."),
     "RoleType": ("Role Type", "access", 0, 2, [
-        ("ID", "role_type_id", ""), ("U", "role_code", ""), ("", "role_category", "e.g. JUDICIAL (BR4)")],
-        "One role code with a category. Party roles: PLAINTIFF, DEFENDANT, APPELLANT, RESPONDENT, WITNESS. JUDGE and LAWYER also exist as codes for access rules but are not party roles.",
+        ("ID", "role_type_id", ""), ("U", "role_code", ""), ("", "role_category", "PARTY | JUDICIAL | LEGAL")],
+        "One role code with a category. Party roles: PLAINTIFF, DEFENDANT, APPELLANT, RESPONDENT, WITNESS. JUDGE and LAWYER are access codes, not Case Participant roles.",
         "Draft key: role_type_id. Business: role code.",
-        "role_type_id: Plan §8. role_code: Plan §3, §11.1 Q5. role_category: Plan §11.2 N3, §12.2 #5 (category JUDICIAL)."),
+        "role_type_id: Plan §8. role_code: Plan §3, §11.1 Q5. role_category: working decision separates PARTY, JUDICIAL, and LEGAL for BR4 and access."),
     "RoleAccess": ("Role Access", "access", 0, 1, [
         ("ID", "role_type_id", "via R32"), ("ID", "confidentiality_level_id", "via R33")],
         "One permission: a given role type may see a given confidentiality level.",
@@ -232,7 +235,7 @@ RELS = [
     ("R15", "CP", "RoleType", "Case Participant", "Role Type",
      "Each case participant must carry exactly one role type, and it must be a party role.",
      "Each role type may be carried by zero or more case participants.", "one", "zeroMany",
-     "FK; trigger blocks JUDICIAL-category role types (BR4)."),
+     "Working BR4: trigger blocks JUDICIAL and LEGAL categories from Case Participant."),
     ("R16", "Rep", "CP", "Representation", "Case Participant",
      "Each representation must be for exactly one case participant.",
      "Each case participant may have zero or more representations over time.", "one", "zeroMany",
@@ -327,14 +330,14 @@ LOOKUPS = [
 # Business rules (Analysis v4 s.4.3), short form used on the diagram.
 BUSINESS_RULES = [
     ("BR1", "An APPEAL link's target case is at a strictly higher court level than its source case.", "Enforced in draft (trigger), APPEAL only"),
-    ("BR2", "Each panel has exactly one presiding judge.", "Draft enforces at most one; at least one open (D-O7, Person 4)"),
+    ("BR2", "Each panel has one or more members and exactly one presiding judge.", "Working decision: require one presiding member before first use; DDL enforcement still needed"),
     ("BR3", "A hearing has an outcome if and only if its status is HELD.", "Enforced in draft (CHECK)"),
-    ("BR4", "A JUDICIAL role type (e.g. JUDGE) is never a case participant's role.", "Enforced in draft (trigger); LAWYER's category to confirm"),
+    ("BR4", "JUDICIAL and LEGAL role types (JUDGE, LAWYER) are never Case Participant roles.", "Working decision; Person 4 must block both categories in the trigger"),
     ("BR5", "A document is filed by a participant of the same case.", "Enforced in draft (composite FK)"),
     ("BR6", "A case cannot be linked to itself.", "Enforced in draft (CHECK)"),
-    ("BR7", "A ruling is issued by a panel connected to the same case.", "Open: meaning and enforcement (D-O1)"),
-    ("BR8", "A participant's dates fall within the life of the case.", "Open (D-O2)"),
-    ("BR9", "A person is not a participant in a case on which they sit as a judge.", "Open, unconfirmed by client (CQ3, D-O4)"),
-    ("BR10", "No chain of MERGE / SPLIT links leads from a case back to itself.", "Proposed; enforcement open (D-O9)"),
-    ("BR11", "A role sees a case if allowed its level, and a document only if allowed both the case's and the document's level; roles are never merged.", "Proposed; rule and matrix open (D-O3)"),
+    ("BR7", "A ruling's panel must have held at least one hearing of the same case.", "Working decision; Person 4 must enforce across tables"),
+    ("BR8", "Participant start_date >= case filing_date; end_date <= nullable case closed_date.", "Working decision; add closed_date and enforce across tables"),
+    ("BR9", "A person may not be a Case Participant in a case where they sit as a judge.", "Working decision; Person 4 must check inserts and panel assignments"),
+    ("BR10", "No chain of MERGE / SPLIT links leads from a case back to itself.", "Working decision; reject a cycle when inserting a link"),
+    ("BR11", "A role sees a case if allowed its level, and a document only if allowed both the case's and the document's level; roles are never merged.", "Matrix in Handoff_v1.3_and_Change_Log.md; enforcement still needed"),
 ]

@@ -35,7 +35,7 @@ ROUTES = {
     "R1":  [(2290, 440), (2290, 248)],
     "R2":  [(2020, 480), (2140, 480)],
     "R3":  [(1870, 730), (1870, 538)],
-    "R4":  [(1870, 1020), (1870, 808)],
+    "R4":  [(1870, 1020), (1870, 848)],
     "R5":  [(1870, 1118), (1870, 1310)],
     "R6":  [(1130, 440), (1130, 360), (1820, 360), (1820, 440)],
     "R7":  [(960, 268), (960, 440)],
@@ -43,7 +43,7 @@ ROUTES = {
     "R10": [(1720, 1350), (1180, 1350)],
     "R11": [(190, 1388), (190, 1470), (1030, 1470), (1030, 1408)],
     "R12": [(340, 1350), (460, 1350)],
-    "R13": [(680, 730), (680, 650), (920, 650), (920, 578)],
+    "R13": [(680, 730), (680, 650), (920, 650), (920, 598)],
     "R14": [(610, 828), (610, 1020)],
     "R15": [(460, 765), (340, 765)],
     "R16": [(340, 1090), (400, 1090), (400, 805), (460, 805)],
@@ -51,11 +51,11 @@ ROUTES = {
     "R18": [(1300, 500), (1180, 500)],
     "R19": [(1600, 530), (1660, 530), (1660, 755), (1720, 755)],
     "R20": [(1450, 308), (1450, 440)],
-    "R21": [(1030, 730), (1030, 578)],
+    "R21": [(1030, 730), (1030, 598)],
     "R22": [(880, 790), (760, 790)],
-    "R23": [(1030, 1020), (1030, 828)],
+    "R23": [(1030, 1020), (1030, 848)],
     "R24": [(1100, 1098), (1100, 1310)],
-    "R25": [(1360, 730), (1360, 670), (1130, 670), (1130, 578)],
+    "R25": [(1360, 730), (1360, 670), (1130, 670), (1130, 598)],
     "R26": [(1600, 785), (1720, 785)],
     "R27": [(1300, 770), (1180, 770)],
     "R28": [(1400, 1020), (1400, 828)],
@@ -95,27 +95,27 @@ MARK = {"one": "ERmandOne", "zeroOne": "ERzeroToOne", "oneMany": "ERoneToMany", 
 
 TITLE = "Court Case Registry – Conceptual E-R Diagram"
 SUBTITLE = [
-    "Information Modelling Project · Idea 2: Wearing Many Hats · Person 2 deliverable · Draft v1.1, 5 December 2026 (v1.1 adds new_date as a D-O10 proposal) · "
-    "Built from Person 1's Analysis v4 (§3 entities, §4 relationships, §6.2 drawing reference): 23 entities, R1–R33, L1–L4 as attributes.",
-    "Status: for team review. D-O5 (two confidentiality relationships), D-O6 (Panel Membership and Ruling Action as entities) and D-O8 "
-    "(lookups as attributes) are drawn as proposed and are NOT yet approved. Prepared with the help of Claude (an AI tool), per Project Rule 3.",
+    "Information Modelling Project · Idea 2: Wearing Many Hats · Person 2 deliverable · Working baseline v1.3, 5 December 2026 (adds panel term, case close date and document number) · "
+    "Built from Person 1's Analysis v4 and the team plan: 23 entities, R1–R33, L1–L4 as attributes; proposed attributes are marked.",
+    "Status: selected working defaults, ready for team review; no client interview is claimed. See Handoff_v1.3_and_Change_Log.md for decisions, assumptions and implementation owners. "
+    "Prepared with the help of Claude (an AI tool), per Project Rule 3.",
 ]
 
 NOTES = [
     # x, y, w, h, heading, paragraphs
     (40, 150, 800, 180, "Confidentiality and role access (R30–R33)", [
         "Levels (rank): PUBLIC 0 · RESTRICTED 1 · CONFIDENTIAL 2 · SEALED 3. A higher level needs a higher permission.",
-        "R30 and R31 are two separate relationships: each document has its own level, set separately from its case's level (D-O5, proposed).",
+        "R30 and R31 are separate: each document has its own level, set separately from its case's level (working decision D-O5).",
         "Role Access records which role type may see which level (D-7).",
-        "Proposed BR11 (D-O3, open): a role sees a case only if it is allowed the case's level, and a document only if it is allowed both "
+        "Working BR11 (D-O3): a role sees a case only if it is allowed the case's level, and a document only if it is allowed both "
         "the case's and the document's level. Access is checked for the role the person is acting in; the permissions of several roles are never merged.",
-        "No access matrix is approved yet. Enforcement (per-role views or row-level security) is outside the conceptual model.",
+        "The working access matrix is in Handoff_v1.3_and_Change_Log.md; team confirmation is still required. Enforcement (per-role views or row-level security) is outside the conceptual model.",
     ]),
     (1720, 150, 380, 180, "Hearings (R18–R20)", [
         "Different hearings of one case may sit before different panels (CQ4).",
         "BR3: hearing_outcome is recorded only when status = HELD.",
         "Each postponement is its own record (D-5); RQ4 counts postponements per hearing, not per case.",
-        "Date structure is open (D-O10, Persons 3, 4): new_date is drawn as the proposal, not approved.",
+        "D-O10 working decision: Hearing keeps its original scheduled_at; each postponement records postponed_from, new_date, reason and decision_date.",
     ]),
 ]
 LEGEND_BOX = (2140, 600, 760, 280)
@@ -125,7 +125,7 @@ LEGEND_MARKS = [("one", "exactly one  (must … one)"), ("zeroOne", "zero or one
 LEGEND_TEXT = [
     "Read a line from one entity to the other: the symbol at the FAR end says how many of the far entity each instance must or may have.",
     "ID = identifier (underlined); “via Rn” = the part comes from relationship Rn.  U = unique business identifier (Analysis v4 §3.1).  "
-    "U* = proposed business identifier, open (D-O12).",
+    "U* = proposed business identifier, pending team confirmation.",
     "L1–L4 = classification shown as an attribute (D-O8, proposed); each becomes a lookup table in the logical model.",
     "Double line + circle (d) + ∪ = total, disjoint specialization (R9). A gap (PNG/PDF) or arc (draw.io) on a line = two lines crossing, not a connection.",
 ]
