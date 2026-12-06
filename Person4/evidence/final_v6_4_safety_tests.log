@@ -1,0 +1,12 @@
+=== V6.4 Safety Regression Tests ===
+  [PASS] Direct execution of 05_access_control_tests.sql refused on host cluster
+  [PASS] Direct execution of 07_identity_security_tests.sql refused on host cluster
+  [PASS] Direct execution of 08_final_security_regression_tests.sql refused on host cluster
+  [PASS] 4. Existing-DB full-suite mode refused (exit 2)
+  [PASS] 5. PowerShell has no -ConfirmDisposable bypass
+  [PASS] 6. Midway failure destroys ephemeral dir and preserves exit code
+  [PASS] 7. --non-role-only refuses Person 5 / integration DB (exit 2)
+  [PASS] 8. SQL role-DDL scan matches {01,05,07,08}
+  [PASS] 9. BR11 identity & access-control regression tests intact
+  [PASS] 10. Non-role-only runner excludes 05, 07, 08
+Summary: 10 passed, 0 failed

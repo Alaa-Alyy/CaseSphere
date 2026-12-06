@@ -1,0 +1,47 @@
+ nspname  |             proname              |                                args                                | app_execute | public_execute 
+----------+----------------------------------+--------------------------------------------------------------------+-------------+----------------
+ public   | fn_acquire_integrity_lock        |                                                                    | f           | f
+ public   | fn_assert_appeal_level           | p_from_case_id integer, p_to_case_id integer                       | f           | f
+ public   | fn_assert_hearing_for_ruling     | p_case_id integer, p_panel_id integer                              | f           | f
+ public   | fn_assert_panel_ready            | p_panel_id integer                                                 | f           | f
+ public   | fn_assert_participant_dates      | p_case_id integer, p_start_date date, p_end_date date              | f           | f
+ public   | fn_assert_party_role             | p_role_type_id integer                                             | f           | f
+ public   | fn_can_access_case               | p_person_id integer, p_role_type_id integer, p_case_id integer     | f           | f
+ public   | fn_can_access_document           | p_person_id integer, p_role_type_id integer, p_document_id integer | f           | f
+ public   | fn_case_court_rank               | p_case_id integer                                                  | f           | f
+ public   | fn_is_judge_of_case              | p_person_id integer, p_case_id integer                             | f           | f
+ public   | fn_panel_case_judge_conflict     | p_panel_id integer, p_case_id integer                              | f           | f
+ public   | fn_panel_judge_has_participant   | p_panel_id integer, p_judge_id integer                             | f           | f
+ public   | fn_person_case_roles             | p_person_id integer, p_case_id integer                             | f           | f
+ public   | fn_validate_appeals_for_case     | p_case_id integer                                                  | f           | f
+ public   | fn_validate_appeals_for_court    | p_court_id integer                                                 | f           | f
+ public   | trg_case_link_br1                |                                                                    | f           | f
+ public   | trg_case_link_br10               |                                                                    | f           | f
+ public   | trg_case_participant_br4         |                                                                    | f           | f
+ public   | trg_case_participant_br8         |                                                                    | f           | f
+ public   | trg_case_participant_br9         |                                                                    | f           | f
+ public   | trg_chamber_br1_guard            |                                                                    | f           | f
+ public   | trg_court_br1_guard              |                                                                    | f           | f
+ public   | trg_court_case_br1_guard         |                                                                    | f           | f
+ public   | trg_court_case_br8_guard         |                                                                    | f           | f
+ public   | trg_hearing_br7_guard            |                                                                    | f           | f
+ public   | trg_hearing_br9                  |                                                                    | f           | f
+ public   | trg_hearing_panel_ready          |                                                                    | f           | f
+ public   | trg_panel_member_br9             |                                                                    | f           | f
+ public   | trg_panel_member_presiding_guard |                                                                    | f           | f
+ public   | trg_party_kind_guard             |                                                                    | f           | f
+ public   | trg_party_subtype_guard          |                                                                    | f           | f
+ public   | trg_party_subtype_totality       |                                                                    | f           | f
+ public   | trg_role_type_category_guard     |                                                                    | f           | f
+ public   | trg_ruling_br7                   |                                                                    | f           | f
+ public   | trg_ruling_br9                   |                                                                    | f           | f
+ public   | trg_ruling_panel_ready           |                                                                    | f           | f
+ public   | trg_subtype_delete_totality      |                                                                    | f           | f
+ security | bind_person_login                | p_login_role name, p_party_id integer                              | f           | f
+ security | current_person_id                |                                                                    | t           | f
+ security | session_can_access_case          | p_case_id integer                                                  | t           | f
+ security | session_can_access_document      | p_document_id integer                                              | t           | f
+ security | session_role_type_id             |                                                                    | t           | f
+ security | unbind_person_login              | p_login_role name                                                  | f           | f
+(43 rows)
+

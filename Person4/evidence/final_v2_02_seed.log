@@ -1,0 +1,14 @@
+=== RUNNING 02_seed_reference.sql ===
+SET
+BEGIN
+INSERT 0 3
+INSERT 0 4
+INSERT 0 7
+INSERT 0 5
+INSERT 0 5
+INSERT 0 6
+INSERT 0 5
+INSERT 0 22
+DO
+COMMIT
+=== OK 02_seed_reference.sql ===

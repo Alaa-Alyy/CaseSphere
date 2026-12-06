@@ -1,0 +1,9 @@
+=== V6.2 Runner Safety Regression Tests ===
+  [PASS] 1. Missing disposable confirmation refused (exit 2)
+  [PASS] 2. Disallowed DB name refused (exit 2)
+  [PASS] 3. Unrelated roles never modified (0 ALTER ROLE)
+  [PASS] 4. Pre-existing p4_login_* roles never modified without proven ownership
+  [PASS] 5. Cleanup does not run against unknown/shared cluster (disabled)
+  [PASS] 6. Test failure preserves non-zero exit status (exit 3)
+  [PASS] 7. Skipped cleanup reports SKIPPED and not SUCCESS
+Summary: 7 passed, 0 failed

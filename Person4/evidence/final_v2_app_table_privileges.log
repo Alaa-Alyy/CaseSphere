@@ -1,0 +1,33 @@
+ table_schema |       table_name       | privilege_type |    grantee     
+--------------+------------------------+----------------+----------------
+ public       | case_link              | SELECT         | casesphere_app
+ public       | case_participant       | SELECT         | casesphere_app
+ public       | case_type              | SELECT         | casesphere_app
+ public       | chamber                | SELECT         | casesphere_app
+ public       | confidentiality_level  | SELECT         | casesphere_app
+ public       | court                  | SELECT         | casesphere_app
+ public       | court_case             | SELECT         | casesphere_app
+ public       | court_level            | SELECT         | casesphere_app
+ public       | document               | SELECT         | casesphere_app
+ public       | document_type          | SELECT         | casesphere_app
+ public       | document_version       | SELECT         | casesphere_app
+ public       | hearing                | SELECT         | casesphere_app
+ public       | hearing_outcome        | SELECT         | casesphere_app
+ public       | hearing_postponement   | SELECT         | casesphere_app
+ public       | judge                  | SELECT         | casesphere_app
+ public       | lawyer                 | SELECT         | casesphere_app
+ public       | organization           | SELECT         | casesphere_app
+ public       | panel                  | SELECT         | casesphere_app
+ public       | panel_member           | SELECT         | casesphere_app
+ public       | party                  | SELECT         | casesphere_app
+ public       | person                 | SELECT         | casesphere_app
+ public       | representation         | SELECT         | casesphere_app
+ public       | role_access            | SELECT         | casesphere_app
+ public       | role_type              | SELECT         | casesphere_app
+ public       | ruling                 | SELECT         | casesphere_app
+ public       | ruling_action          | SELECT         | casesphere_app
+ public       | ruling_type            | SELECT         | casesphere_app
+ public       | v_accessible_cases     | SELECT         | casesphere_app
+ public       | v_accessible_documents | SELECT         | casesphere_app
+(29 rows)
+

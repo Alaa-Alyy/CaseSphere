@@ -1,0 +1,21 @@
+=== RUNNING 00_test_harness.sql ===
+SET
+SET
+DROP SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+COMMENT
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+GRANT
+CREATE FUNCTION
+ reset_business_data 
+---------------------
+ 
+(1 row)
+
+DO
+DO
+Test harness ready. p4test.results is empty except for harness checks.
+=== OK 00_test_harness.sql ===

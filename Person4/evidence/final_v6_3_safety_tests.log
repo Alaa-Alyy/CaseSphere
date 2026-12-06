@@ -1,0 +1,12 @@
+=== V6.3 Expanded Safety Regression Tests ===
+  [PASS] 1. No ordinary test script (00,02,03,04,06) modifies roles
+  [PASS] 2. 05_access_control_tests.sql refuses pre-existing p4_login_* on non-ephemeral cluster
+  [PASS] 3. Runner refuses unverified/shared cluster (exit 2)
+  [PASS] 4. Runner refuses Person 5 / integration DB (exit 2)
+  [PASS] 5. Runner issues 0 ALTER ROLE calls
+  [PASS] 6. Unrelated roles untouched (0 ALTER/DROP ROLE in runner)
+  [PASS] 7. Test failure preserves non-zero exit code (exit 3)
+  [PASS] 8. Cleanup status reports SKIPPED and not SUCCESS
+  [PASS] 9. SQL role-DDL scan matches expected {01,05,07,08}
+  [PASS] 10. BR11 identity & access-control regression tests intact
+Summary: 10 passed, 0 failed

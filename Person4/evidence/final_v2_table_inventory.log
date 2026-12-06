@@ -1,0 +1,34 @@
+ nspname  |        relname         | relkind | relrowsecurity | relforcerowsecurity 
+----------+------------------------+---------+----------------+---------------------
+ public   | case_link              | r       | t              | f
+ public   | case_participant       | r       | t              | f
+ public   | case_type              | r       | f              | f
+ public   | chamber                | r       | f              | f
+ public   | confidentiality_level  | r       | f              | f
+ public   | court                  | r       | f              | f
+ public   | court_case             | r       | t              | f
+ public   | court_level            | r       | f              | f
+ public   | document               | r       | t              | f
+ public   | document_type          | r       | f              | f
+ public   | document_version       | r       | t              | f
+ public   | hearing                | r       | t              | f
+ public   | hearing_outcome        | r       | f              | f
+ public   | hearing_postponement   | r       | t              | f
+ public   | judge                  | r       | f              | f
+ public   | lawyer                 | r       | f              | f
+ public   | organization           | r       | f              | f
+ public   | panel                  | r       | t              | f
+ public   | panel_member           | r       | t              | f
+ public   | party                  | r       | f              | f
+ public   | person                 | r       | f              | f
+ public   | representation         | r       | t              | f
+ public   | role_access            | r       | f              | f
+ public   | role_type              | r       | f              | f
+ public   | ruling                 | r       | t              | f
+ public   | ruling_action          | r       | t              | f
+ public   | ruling_type            | r       | f              | f
+ public   | v_accessible_cases     | v       | f              | f
+ public   | v_accessible_documents | v       | f              | f
+ security | person_login           | r       | f              | f
+(30 rows)
+

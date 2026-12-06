@@ -1,0 +1,125 @@
+=== RUNNING 07_identity_security_tests.sql ===
+SET
+SET
+DO
+ALTER ROLE
+ALTER ROLE
+ALTER ROLE
+--- real login: p4_login_karim ---
+You are now connected to database "casesphere_p4_final_v2" as user "p4_login_karim" on host "127.0.0.1" at port "5432".
+SET
+ role_set 
+----------
+ 1
+(1 row)
+
+DO
+DO
+ set_config 
+------------
+ 1
+(1 row)
+
+ set_config 
+------------
+ 1
+(1 row)
+
+SET
+DISCARD ALL
+ set_config 
+------------
+ 1
+(1 row)
+
+ set_config 
+------------
+ 1
+(1 row)
+
+SET
+ record_security 
+-----------------
+ 
+(1 row)
+
+DO
+--- real login: p4_login_omar ---
+You are now connected to database "casesphere_p4_final_v2" as user "p4_login_omar".
+SET
+ person_guc 
+------------
+ 4
+(1 row)
+
+ role_set 
+----------
+ 1
+(1 row)
+
+ record_security 
+-----------------
+ 
+(1 row)
+
+DO
+--- real login: p4_login_unmapped ---
+You are now connected to database "casesphere_p4_final_v2" as user "p4_login_unmapped".
+SET
+ role_set 
+----------
+ 1
+(1 row)
+
+ record_security 
+-----------------
+ 
+(1 row)
+
+You are now connected to database "casesphere_p4_final_v2" as user "postgres" via socket in "/var/run/postgresql" at port "5432".
+ALTER ROLE
+ALTER ROLE
+ALTER ROLE
+
+=== Identity-security results ===
+ test_id |                      expected                       |                                actual                                 | passed | sqlstate 
+---------+-----------------------------------------------------+-----------------------------------------------------------------------+--------+----------
+ SEC-01  | 1 row                                               | 1 row(s)                                                              | t      | 
+ SEC-02  | 0 rows                                              | 0 row(s)                                                              | t      | 
+ SEC-03  | 0 rows                                              | 0 row(s)                                                              | t      | 
+ SEC-04  | 0 rows                                              | 0 row(s)                                                              | t      | 
+ SEC-05  | 0 rows                                              | 0 row(s)                                                              | t      | 
+ SEC-06  | 0 rows                                              | 0 row(s)                                                              | t      | 
+ SEC-07  | 0 rows                                              | 0 row(s)                                                              | t      | 
+ SEC-08  | SQLSTATE 42501                                      | 42501: permission denied for function bind_person_login               | t      | 42501
+ SEC-09  | SQLSTATE 42501                                      | 42501: permission denied for function fn_can_access_case              | t      | 42501
+ SEC-10  | SQLSTATE 42501                                      | 42501: permission denied for function fn_can_access_document          | t      | 42501
+ SEC-11  | SQLSTATE 42501                                      | 42501: permission denied for table person_login                       | t      | 42501
+ SEC-12  | SQLSTATE 42501                                      | 42501: permission denied for table person_login                       | t      | 42501
+ SEC-13  | 0 rows                                              | 0 row(s)                                                              | t      | 
+ SEC-14  | 0 rows                                              | 0 row(s)                                                              | t      | 
+ SEC-15  | 0 rows                                              | 0 row(s)                                                              | t      | 
+ SEC-16  | 0 rows                                              | 0 row(s)                                                              | t      | 
+ SEC-17  | 1 row                                               | 1 row(s)                                                              | t      | 
+ SEC-18  | SQLSTATE 42501                                      | 42501: permission denied for schema public                            | t      | 42501
+ SEC-19  | SQLSTATE 42501                                      | 42501: permission denied to set role "casesphere_admin"               | t      | 42501
+ SEC-20  | 1 row                                               | 1 row(s)                                                              | t      | 
+ SEC-21  | 1 row                                               | 1 row(s)                                                              | t      | 
+ SEC-22  | SQLSTATE 42501                                      | 42501: permission denied to set session authorization "p4_login_omar" | t      | 42501
+ SEC-23  | session_user remains p4_login_karim; case A hidden  | session_user=p4_login_karim; case A rows=0; SQLSTATE=00000            | t      | 00000
+ SEC-24  | case A=0, own case C=1, session_user=p4_login_karim | case A=0; case C=1; session_user=p4_login_karim                       | t      | 
+ SEC-25  | SQLSTATE 42501                                      | 42501: permission denied to set role "casesphere_admin"               | t      | 42501
+ SEC-26  | case A=1, Karim case C=0                            | case A=1; case C=0                                                    | t      | 
+ SEC-27  | session_user remains p4_login_omar; case A visible  | session_user=p4_login_omar; case A rows=1; SQLSTATE=00000             | t      | 00000
+ SEC-28  | 0 rows                                              | 0                                                                     | t      | 
+(28 rows)
+
+
+=== Identity-security summary ===
+ total | passed | failed 
+-------+--------+--------
+    28 |     28 |      0
+(1 row)
+
+Identity-security tests complete.
+=== OK 07_identity_security_tests.sql ===

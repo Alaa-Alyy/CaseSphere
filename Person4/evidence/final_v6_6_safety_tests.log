@@ -1,0 +1,17 @@
+=== V6.6 Safety & Documentation Regression Tests ===
+  [PASS] Direct execution of 05_access_control_tests.sql refused on host cluster
+  [PASS] Direct execution of 07_identity_security_tests.sql refused on host cluster
+  [PASS] Direct execution of 08_final_security_regression_tests.sql refused on host cluster
+  [PASS] 4. --non-role-only mode refused (exit 2)
+  [PASS] 5. Existing-cluster mode refused (exit 2)
+  [PASS] 6. PowerShell has no -ConfirmDisposable or -NonRoleOnly
+  [PASS] 7. Real runner failure preserves non-zero exit (1)
+  [PASS] 8. Real runner failure stops PostgreSQL (port 55433 closed)
+  [PASS] 9. Real runner failure deletes ephemeral PGDATA (/tmp/p4_ephemeral_pg.XFYll2)
+  [PASS] 10. Host cluster roles completely unchanged after real failure
+  [PASS] 11. SQL role-DDL scan matches {01,05,07,08}
+  [PASS] 12. README has no direct psql -f sql/01_schema.sql workflow
+  [PASS] 13. README has no manual full-suite Workflow A
+  [PASS] 14. README has no obsolete P4_DISPOSABLE_CLUSTER=1 or -ConfirmDisposable
+  [PASS] 15. README identifies V6.6 as current release
+Summary: 15 passed, 0 failed

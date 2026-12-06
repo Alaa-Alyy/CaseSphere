@@ -1,0 +1,16 @@
+ category  | total | passed | failed 
+-----------+-------+--------+--------
+ ACCESS    |    21 |     21 |      0
+ NEGATIVE  |    35 |     35 |      0
+ POSITIVE  |    12 |     12 |      0
+ SECURITY  |    82 |     82 |      0
+ STRUCTURE |    20 |     20 |      0
+(5 rows)
+
+ total | passed | failed 
+-------+--------+--------
+   170 |    170 |      0
+(1 row)
+
+test_id	category	label	expected	actual	sqlstate
+(0 rows)

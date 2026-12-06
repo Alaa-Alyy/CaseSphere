@@ -1,0 +1,275 @@
+SET
+SET
+
+=== 1. The 27 relations ===
+      table_name       
+-----------------------
+ case_link
+ case_participant
+ case_type
+ chamber
+ confidentiality_level
+ court
+ court_case
+ court_level
+ document
+ document_type
+ document_version
+ hearing
+ hearing_outcome
+ hearing_postponement
+ judge
+ lawyer
+ organization
+ panel
+ panel_member
+ party
+ person
+ representation
+ role_access
+ role_type
+ ruling
+ ruling_action
+ ruling_type
+(27 rows)
+
+
+=== 2. Object counts ===
+ base_tables | primary_keys | foreign_keys | unique_constraints | check_constraints | indexes | triggers | rls_policies 
+-------------+--------------+--------------+--------------------+-------------------+---------+----------+--------------
+          27 |           27 |           38 |                 22 |                17 |      74 |       24 |           12
+(1 row)
+
+DO
+
+=== 3. Constraints by type ===
+ contype | count 
+---------+-------
+ c       |    17
+ f       |    38
+ p       |    27
+ t       |     3
+ u       |    22
+(5 rows)
+
+
+=== 4. Foreign keys and their supporting indexes ===
+      table_name      |             conname             | has_covering_index 
+----------------------+---------------------------------+--------------------
+ court                | fk_court_court_level            | t
+ chamber              | fk_chamber_court                | t
+ panel                | fk_panel_chamber                | t
+ person               | fk_person_party                 | t
+ organization         | fk_organization_party           | t
+ judge                | fk_judge_person                 | t
+ lawyer               | fk_lawyer_firm                  | t
+ lawyer               | fk_lawyer_person                | t
+ panel_member         | fk_panel_member_judge           | t
+ panel_member         | fk_panel_member_panel           | t
+ court_case           | fk_court_case_case_type         | t
+ court_case           | fk_court_case_chamber           | t
+ court_case           | fk_court_case_confidentiality   | t
+ case_link            | fk_case_link_from_case          | t
+ case_link            | fk_case_link_to_case            | t
+ case_participant     | fk_case_participant_case        | t
+ case_participant     | fk_case_participant_party       | t
+ case_participant     | fk_case_participant_role        | t
+ representation       | fk_representation_lawyer        | t
+ representation       | fk_representation_participant   | t
+ hearing              | fk_hearing_case                 | t
+ hearing              | fk_hearing_outcome              | t
+ hearing              | fk_hearing_panel                | t
+ hearing_postponement | fk_hearing_postponement_hearing | t
+ document             | fk_document_case                | t
+ document             | fk_document_confidentiality     | t
+ document             | fk_document_filer_same_case     | t
+ document             | fk_document_type                | t
+ document_version     | fk_document_version_author      | t
+ document_version     | fk_document_version_document    | t
+ ruling               | fk_ruling_case                  | t
+ ruling               | fk_ruling_document              | t
+ ruling               | fk_ruling_panel                 | t
+ ruling               | fk_ruling_type                  | t
+ ruling_action        | fk_ruling_action_by             | t
+ ruling_action        | fk_ruling_action_target         | t
+ role_access          | fk_role_access_level            | t
+ role_access          | fk_role_access_role             | t
+(38 rows)
+
+DO
+
+=== 5. Triggers ===
+    table_name    |              tgname              |   timing   
+------------------+----------------------------------+------------
+ case_link        | trg_case_link_br1                | IMMEDIATE
+ case_link        | trg_case_link_br10               | IMMEDIATE
+ case_participant | trg_case_participant_br4         | IMMEDIATE
+ case_participant | trg_case_participant_br8         | IMMEDIATE
+ case_participant | trg_case_participant_br9         | IMMEDIATE
+ chamber          | trg_chamber_br1_guard            | IMMEDIATE
+ court            | trg_court_br1_guard              | IMMEDIATE
+ court_case       | trg_court_case_br1_guard         | IMMEDIATE
+ court_case       | trg_court_case_br8_guard         | IMMEDIATE
+ hearing          | trg_hearing_br7_guard            | IMMEDIATE
+ hearing          | trg_hearing_br9                  | IMMEDIATE
+ hearing          | trg_hearing_panel_ready          | IMMEDIATE
+ organization     | trg_organization_delete_totality | DEFERRABLE
+ organization     | trg_organization_subtype_guard   | IMMEDIATE
+ panel_member     | trg_panel_member_br9             | IMMEDIATE
+ panel_member     | trg_panel_member_presiding_guard | IMMEDIATE
+ party            | trg_party_kind_guard             | IMMEDIATE
+ party            | trg_party_subtype_totality       | DEFERRABLE
+ person           | trg_person_delete_totality       | DEFERRABLE
+ person           | trg_person_subtype_guard         | IMMEDIATE
+ role_type        | trg_role_type_category_guard     | IMMEDIATE
+ ruling           | trg_ruling_br7                   | IMMEDIATE
+ ruling           | trg_ruling_br9                   | IMMEDIATE
+ ruling           | trg_ruling_panel_ready           | IMMEDIATE
+(24 rows)
+
+
+=== 6. Row-level security ===
+      table_name      | rls_enabled | forced 
+----------------------+-------------+--------
+ case_link            | t           | f
+ case_participant     | t           | f
+ court_case           | t           | f
+ document             | t           | f
+ document_version     | t           | f
+ hearing              | t           | f
+ hearing_postponement | t           | f
+ panel                | t           | f
+ panel_member         | t           | f
+ representation       | t           | f
+ ruling               | t           | f
+ ruling_action        | t           | f
+(12 rows)
+
+      tablename       |              policyname              |  cmd   |      roles       |                                                                qual                                                                 
+----------------------+--------------------------------------+--------+------------------+-------------------------------------------------------------------------------------------------------------------------------------
+ case_link            | pol_case_link_br11_select            | SELECT | {casesphere_app} | (security.session_can_access_case(from_case_id) AND security.session_can_access_case(to_case_id))
+ case_participant     | pol_case_participant_br11_select     | SELECT | {casesphere_app} | security.session_can_access_case(case_id)
+ court_case           | pol_court_case_br11_select           | SELECT | {casesphere_app} | security.session_can_access_case(case_id)
+ document             | pol_document_br11_select             | SELECT | {casesphere_app} | security.session_can_access_document(document_id)
+ document_version     | pol_document_version_br11_select     | SELECT | {casesphere_app} | security.session_can_access_document(document_id)
+ hearing              | pol_hearing_br11_select              | SELECT | {casesphere_app} | security.session_can_access_case(case_id)
+ hearing_postponement | pol_hearing_postponement_br11_select | SELECT | {casesphere_app} | (EXISTS ( SELECT 1                                                                                                                 +
+                      |                                      |        |                  |    FROM hearing h                                                                                                                  +
+                      |                                      |        |                  |   WHERE ((h.hearing_id = hearing_postponement.hearing_id) AND security.session_can_access_case(h.case_id))))
+ panel                | pol_panel_br11_select                | SELECT | {casesphere_app} | ((EXISTS ( SELECT 1                                                                                                                +
+                      |                                      |        |                  |    FROM hearing h                                                                                                                  +
+                      |                                      |        |                  |   WHERE ((h.panel_id = panel.panel_id) AND security.session_can_access_case(h.case_id)))) OR (EXISTS ( SELECT 1                    +
+                      |                                      |        |                  |    FROM ruling ru                                                                                                                  +
+                      |                                      |        |                  |   WHERE ((ru.panel_id = panel.panel_id) AND security.session_can_access_case(ru.case_id)))) OR ((NOT (EXISTS ( SELECT 1            +
+                      |                                      |        |                  |    FROM hearing h                                                                                                                  +
+                      |                                      |        |                  |   WHERE (h.panel_id = panel.panel_id)))) AND (NOT (EXISTS ( SELECT 1                                                               +
+                      |                                      |        |                  |    FROM ruling ru                                                                                                                  +
+                      |                                      |        |                  |   WHERE (ru.panel_id = panel.panel_id))))))
+ panel_member         | pol_panel_member_br11_select         | SELECT | {casesphere_app} | ((EXISTS ( SELECT 1                                                                                                                +
+                      |                                      |        |                  |    FROM hearing h                                                                                                                  +
+                      |                                      |        |                  |   WHERE ((h.panel_id = panel_member.panel_id) AND security.session_can_access_case(h.case_id)))) OR (EXISTS ( SELECT 1             +
+                      |                                      |        |                  |    FROM ruling ru                                                                                                                  +
+                      |                                      |        |                  |   WHERE ((ru.panel_id = panel_member.panel_id) AND security.session_can_access_case(ru.case_id)))) OR ((NOT (EXISTS ( SELECT 1     +
+                      |                                      |        |                  |    FROM hearing h                                                                                                                  +
+                      |                                      |        |                  |   WHERE (h.panel_id = panel_member.panel_id)))) AND (NOT (EXISTS ( SELECT 1                                                        +
+                      |                                      |        |                  |    FROM ruling ru                                                                                                                  +
+                      |                                      |        |                  |   WHERE (ru.panel_id = panel_member.panel_id))))))
+ representation       | pol_representation_br11_select       | SELECT | {casesphere_app} | (EXISTS ( SELECT 1                                                                                                                 +
+                      |                                      |        |                  |    FROM case_participant cp                                                                                                        +
+                      |                                      |        |                  |   WHERE ((cp.participant_id = representation.participant_id) AND security.session_can_access_case(cp.case_id))))
+ ruling               | pol_ruling_br11_select               | SELECT | {casesphere_app} | security.session_can_access_case(case_id)
+ ruling_action        | pol_ruling_action_br11_select        | SELECT | {casesphere_app} | ((EXISTS ( SELECT 1                                                                                                                +
+                      |                                      |        |                  |    FROM ruling rt                                                                                                                  +
+                      |                                      |        |                  |   WHERE ((rt.ruling_id = ruling_action.target_ruling_id) AND security.session_can_access_case(rt.case_id)))) AND (EXISTS ( SELECT 1+
+                      |                                      |        |                  |    FROM ruling rb                                                                                                                  +
+                      |                                      |        |                  |   WHERE ((rb.ruling_id = ruling_action.by_ruling_id) AND security.session_can_access_case(rb.case_id)))))
+(12 rows)
+
+
+=== 7. SECURITY DEFINER helpers ===
+        proname         | security_definer |  owner   |        proconfig         
+------------------------+------------------+----------+--------------------------
+ fn_can_access_case     | t                | postgres | {search_path=pg_catalog}
+ fn_can_access_document | t                | postgres | {search_path=pg_catalog}
+ fn_person_case_roles   | t                | postgres | {search_path=pg_catalog}
+(3 rows)
+
+
+=== 8. Application role ===
+    rolname     | rolcanlogin | rolsuper | rolbypassrls 
+----------------+-------------+----------+--------------
+ casesphere_app | f           | f        | f
+(1 row)
+
+
+=== 9. Reference data ===
+        family         | count 
+-----------------------+-------
+ case_type             |     5
+ confidentiality_level |     4
+ court_level           |     3
+ document_type         |     6
+ hearing_outcome       |     5
+ role_access           |    21
+ role_type             |     7
+ ruling_type           |     5
+(8 rows)
+
+ role_code  | role_category |                  levels                  
+------------+---------------+------------------------------------------
+ APPELLANT  | PARTY         | PUBLIC, RESTRICTED, CONFIDENTIAL
+ DEFENDANT  | PARTY         | PUBLIC, RESTRICTED, CONFIDENTIAL
+ JUDGE      | JUDICIAL      | PUBLIC, RESTRICTED, CONFIDENTIAL, SEALED
+ LAWYER     | LEGAL         | PUBLIC, RESTRICTED, CONFIDENTIAL, SEALED
+ PLAINTIFF  | PARTY         | PUBLIC, RESTRICTED, CONFIDENTIAL
+ RESPONDENT | PARTY         | PUBLIC, RESTRICTED, CONFIDENTIAL
+ WITNESS    | PARTY         | PUBLIC
+(7 rows)
+
+
+=== 10. Database-level business-rule integrity (all must be 0) ===
+                check_name                | violations 
+------------------------------------------+------------
+ BR1 bad appeals                          |          0
+ BR10 MERGE/SPLIT cycles                  |          0
+ BR2 used panel not exactly one presiding |          0
+ BR3 outcome/status mismatch              |          0
+ BR4 non-PARTY participant role           |          0
+ BR5 cross-case document filer            |          0
+ BR6 self case link                       |          0
+ BR7 ruling without supporting hearing    |          0
+ BR8 participant outside case life        |          0
+ BR9 judge is a participant               |          0
+ R9 bare or double-subtype parties        |          0
+(11 rows)
+
+DO
+
+=== 11. Working BR11 matrix (P2 v1.3) ===
+ judge_sealed | lawyer_sealed | witness_public | witness_only_public 
+--------------+---------------+----------------+---------------------
+ t            | t             | t              | t
+(1 row)
+
+DO
+
+=== 12. Result summary ===
+ category  | total | passed | failed 
+-----------+-------+--------+--------
+ ACCESS    |    21 |     21 |      0
+ NEGATIVE  |    35 |     35 |      0
+ POSITIVE  |    12 |     12 |      0
+ STRUCTURE |    22 |     22 |      0
+(4 rows)
+
+ total_checks | passed | failed 
+--------------+--------+--------
+           90 |     90 |      0
+(1 row)
+
+
+=== 13. Failures (empty means all passed) ===
+ result_id | test_id | category | label | detail 
+-----------+---------+----------+-------+--------
+(0 rows)
+

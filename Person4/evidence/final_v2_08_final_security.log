@@ -1,0 +1,100 @@
+=== RUNNING 08_final_security_regression_tests.sql ===
+SET
+SET
+DO
+DO
+DO
+ALTER ROLE
+ALTER ROLE
+ALTER ROLE
+--- real login: p4_login_karim (unauthorized direct table reads) ---
+You are now connected to database "casesphere_p4_final_v2" as user "p4_login_karim" on host "127.0.0.1" at port "5432".
+SET
+ set_config 
+------------
+ 1
+(1 row)
+
+ record_security 
+-----------------
+ 
+(1 row)
+
+ record_security 
+-----------------
+ 
+(1 row)
+
+ record_security 
+-----------------
+ 
+(1 row)
+
+RESET
+You are now connected to database "casesphere_p4_final_v2" as user "postgres" via socket in "/var/run/postgresql" at port "5432".
+--- real login: p4_login_omar (authorized / multi-role) ---
+You are now connected to database "casesphere_p4_final_v2" as user "p4_login_omar" on host "127.0.0.1" at port "5432".
+SET
+ set_config 
+------------
+ 5
+(1 row)
+
+ record_security 
+-----------------
+ 
+(1 row)
+
+ set_config 
+------------
+ 1
+(1 row)
+
+ record_security 
+-----------------
+ 
+(1 row)
+
+RESET
+You are now connected to database "casesphere_p4_final_v2" as user "postgres" via socket in "/var/run/postgresql" at port "5432".
+--- real login: p4_login_unmapped ---
+You are now connected to database "casesphere_p4_final_v2" as user "p4_login_unmapped" on host "127.0.0.1" at port "5432".
+SET
+ set_config 
+------------
+ 1
+(1 row)
+
+ record_security 
+-----------------
+ 
+(1 row)
+
+ record_security 
+-----------------
+ 
+(1 row)
+
+RESET
+You are now connected to database "casesphere_p4_final_v2" as user "postgres" via socket in "/var/run/postgresql" at port "5432".
+ALTER ROLE
+ALTER ROLE
+ALTER ROLE
+
+=== Final security regression summary ===
+ category | total | passed | failed 
+----------+-------+--------+--------
+ SECURITY |    82 |     82 |      0
+(1 row)
+
+     label      | total | passed | failed 
+----------------+-------+--------+--------
+ SECURITY TOTAL |    82 |     82 |      0
+(1 row)
+
+=== Final security regression: failing tests (must be empty) ===
+ test_id | label | expected | actual | sqlstate 
+---------+-------+----------+--------+----------
+(0 rows)
+
+=== OK 08_final_security_regression_tests.sql ===

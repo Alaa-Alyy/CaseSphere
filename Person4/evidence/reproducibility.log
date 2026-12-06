@@ -1,0 +1,74 @@
+======================================================================
+ CaseSphere Person 4 — schema reproducibility check
+ Date (UTC):        2026-12-05 22:57:30
+ Host:              Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+ PostgreSQL:        psql (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+ Database:          casesphere_p4_repro (created from template0, no other objects)
+======================================================================
+
+NOTICE:  database "casesphere_p4_repro" does not exist, skipping
+-- Created empty database casesphere_p4_repro.
+
+
+======================================================================
+ RUN 01_schema.sql
+======================================================================
+-- 01_schema.sql exit status: 0
+
+======================================================================
+ RUN 02_seed_reference.sql
+======================================================================
+-- 02_seed_reference.sql exit status: 0
+
+======================================================================
+ REPRODUCED INVENTORY (must match the documented inventory)
+======================================================================
+ base_tables | primary_keys | foreign_keys | unique_constraints | check_constraints | indexes | triggers | rls_policies 
+-------------+--------------+--------------+--------------------+-------------------+---------+----------+--------------
+          27 |           27 |           38 |                 22 |                17 |      74 |       24 |            2
+(1 row)
+
+ court_levels | confidentiality_levels | role_types | role_access_grants | document_types | hearing_outcomes | ruling_types | case_types 
+--------------+------------------------+------------+--------------------+----------------+------------------+--------------+------------
+            3 |                      4 |          7 |                 22 |              6 |                5 |            5 |          5
+(1 row)
+
+      table_name       
+-----------------------
+ case_link
+ case_participant
+ case_type
+ chamber
+ confidentiality_level
+ court
+ court_case
+ court_level
+ document
+ document_type
+ document_version
+ hearing
+ hearing_outcome
+ hearing_postponement
+ judge
+ lawyer
+ organization
+ panel
+ panel_member
+ party
+ person
+ representation
+ role_access
+ role_type
+ ruling
+ ruling_action
+ ruling_type
+(27 rows)
+
+
+======================================================================
+ REPRODUCIBILITY: SUCCESS — schema and seed recreated from scratch.
+======================================================================
+
+-- Removing the temporary reproducibility database.
+-- Drop exit status: 0
+ Finished (UTC): 2026-12-05 22:57:31

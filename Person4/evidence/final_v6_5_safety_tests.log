@@ -1,0 +1,13 @@
+=== V6.5 Safety Regression Tests ===
+  [PASS] Direct execution of 05_access_control_tests.sql refused on host cluster
+  [PASS] Direct execution of 07_identity_security_tests.sql refused on host cluster
+  [PASS] Direct execution of 08_final_security_regression_tests.sql refused on host cluster
+  [PASS] 4. --non-role-only mode refused (exit 2)
+  [PASS] 5. Existing-cluster mode refused (exit 2)
+  [PASS] 6. PowerShell has no -ConfirmDisposable or -NonRoleOnly
+  [PASS] 7. Real runner failure preserves non-zero exit (1)
+  [PASS] 8. Real runner failure stops PostgreSQL (port 55433 closed)
+  [PASS] 9. Real runner failure deletes ephemeral PGDATA (/tmp/p4_ephemeral_pg.Xj1USt)
+  [PASS] 10. Host cluster roles completely unchanged after real failure
+  [PASS] 11. SQL role-DDL scan matches {01,05,07,08}
+Summary: 11 passed, 0 failed
