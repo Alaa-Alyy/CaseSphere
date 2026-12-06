@@ -13,7 +13,6 @@
 
 <br/><br/>
 
-[**About**](#about) · [**Features**](#features) · [**Architecture**](#architecture) · [**Database**](#database) · [**Setup**](#setup) · [**Team**](#team)
 
 </div>
 
@@ -145,12 +144,12 @@ psql -d casesphere -f sql/04_negative_tests.sql   # errors here are expected
 
 | | Member | Role |
 |:-:|:--|:--|
-| <img src="https://img.shields.io/badge/01-4C1D95?style=flat-square"/> | <!-- name --> | Analysis & Solution Document |
-| <img src="https://img.shields.io/badge/02-6D28D9?style=flat-square"/> | <!-- name --> | Conceptual Model (E-R) |
-| <img src="https://img.shields.io/badge/03-0E7490?style=flat-square"/> | <!-- name --> | Logical Model & Normalization |
-| <img src="https://img.shields.io/badge/04-0891B2?style=flat-square"/> | <!-- name --> | DDL & Business Rules |
-| <img src="https://img.shields.io/badge/05-059669?style=flat-square"/> | <!-- name --> | Data, Queries & Logging |
-| <img src="https://img.shields.io/badge/06-D97706?style=flat-square"/> | <!-- name --> | Quality, Documentation & Delivery |
+| <img src="https://img.shields.io/badge/01-4C1D95?style=flat-square"/> | Malak Adel | Analysis & Solution Document |
+| <img src="https://img.shields.io/badge/02-6D28D9?style=flat-square"/> | Rahma | Conceptual Model (E-R) |
+| <img src="https://img.shields.io/badge/03-0E7490?style=flat-square"/> | Aya | Logical Model & Normalization |
+| <img src="https://img.shields.io/badge/04-0891B2?style=flat-square"/> | Omnya | DDL & Business Rules |
+| <img src="https://img.shields.io/badge/05-059669?style=flat-square"/> | Malak | Data, Queries & Logging |
+| <img src="https://img.shields.io/badge/06-D97706?style=flat-square"/> | Yasmin | Quality, Documentation & Delivery |
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
 
