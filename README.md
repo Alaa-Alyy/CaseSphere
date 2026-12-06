@@ -151,16 +151,3 @@ psql -d casesphere -f sql/04_negative_tests.sql   # errors here are expected
 | <img src="https://img.shields.io/badge/05-059669?style=flat-square"/> | Malak | Data, Queries & Logging |
 | <img src="https://img.shields.io/badge/06-D97706?style=flat-square"/> | Yasmin | Quality, Documentation & Delivery |
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
-
-## `08` — Documentation
-
-<!-- Add links to the solution document, E-R diagram and problems log once their paths are confirmed. -->
-
-The initial design draft was produced with the help of an AI tool (Claude), as stated in the team plan.
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:F59E0B,40:0891B2,75:4C1D95,100:1E1B4B&height=150&section=footer&text=CaseSphere&fontSize=32&fontColor=FFFFFF&fontAlignY=68&animation=fadeIn" width="100%"/>
-
-</div>
