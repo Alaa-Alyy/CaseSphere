@@ -1,211 +1,167 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0A1A33,35:14305A,70:1C3F73,100:E3C16F&height=330&section=header&text=CaseSphere&fontSize=92&fontColor=FBF7EE&fontAlignY=42&animation=fadeIn&desc=DATABASE%20ENGINEERING%20%E2%80%A2%20COURT%20CASE%20REGISTRY&descSize=17&descAlignY=66&descColor=E3C16F" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1E1B4B,35:4C1D95,70:0891B2,100:F59E0B&height=300&section=header&text=CaseSphere&fontSize=88&fontColor=FFFFFF&fontAlignY=42&animation=fadeIn&desc=COURT%20CASE%20REGISTRY%20%E2%80%A2%20DATABASE%20ENGINEERING&descSize=17&descAlignY=66&descColor=FDE68A" width="100%"/>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=22D3EE&center=true&vCenter=true&width=760&height=60&lines=CaseSphere+%E2%80%94+Court+Case+Registry;Structured.+Secure.+Reliable.;Database+Engineering+Project;PostgreSQL-Powered+Court+Case+Management" alt="CaseSphere typing animation"/>
 
 <br/>
 
-<img src="https://img.shields.io/badge/POSTGRESQL-336791?style=for-the-badge&logo=postgresql&logoColor=white"/>
-<img src="https://img.shields.io/badge/DATABASE%20DESIGN-1C3F73?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/TEAM%20PROJECT-7A1F2B?style=for-the-badge"/>
-<!-- VERIFY: add badges only for technologies actually used in the repo -->
+<img src="https://img.shields.io/badge/POSTGRESQL%2016-336791?style=for-the-badge&logo=postgresql&logoColor=white"/>
+<img src="https://img.shields.io/badge/E--R%20MODELLING-0891B2?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/3NF-059669?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/TEAM%20OF%206-F59E0B?style=for-the-badge&labelColor=1E1B4B"/>
 
 <br/><br/>
 
-<a href="https://github.com/Alaa-Alyy/CaseSphere"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=F1D98B&center=true&vCenter=true&width=760&height=60&lines=CaseSphere+%E2%80%94+Court+Case+Registry;Structured.+Secure.+Reliable.;Database+Engineering+Project;PostgreSQL-Powered+Court+Case+Management" alt="CaseSphere typing animation"/></a>
-
-<br/>
-
-[About](#-01--about-the-project) · [Features](#-02--key-features) · [Architecture](#-03--system-architecture) · [Database](#-04--database-design) · [Setup](#-06--installation--setup) · [Testing](#-08--testing--results) · [Team](#-10--the-team)
+[**About**](#about) · [**Features**](#features) · [**Architecture**](#architecture) · [**Database**](#database) · [**Setup**](#setup) · [**Team**](#team)
 
 </div>
 
-<br/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1A33,30:1C3F73,70:B8902F,100:0A1A33&height=3&section=header" width="100%"/>
+<a id="about"></a>
+## `01` — About
 
-## `01` — About the Project
+**CaseSphere** models a **court case registry** (Idea 2, *"Wearing Many Hats"*, from the course's Information Modelling brief): cases, parties, lawyers, judges, hearings, documents, rulings and appeals.
 
-<!-- TODO from the official brief: what CaseSphere is, the problem it addresses,
-     main objectives, intended users and scope. Keep it to a few short paragraphs. -->
+> One person can be a plaintiff in one case, a witness in another and a judge in a third. Cases can be appealed, retried, merged or split, rulings can be amended or overturned, and some cases are confidential.
 
-> <!-- TODO: one-sentence guiding question or goal of the project -->
+The goal is to turn this story into an E-R model, normalized relational tables, a PostgreSQL database, sample data and queries that prove it works.
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1A33,30:1C3F73,70:B8902F,100:0A1A33&height=3&section=header" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
 
+<a id="features"></a>
 ## `02` — Key Features
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-#### <!-- TODO feature title -->
-<!-- TODO verified capability -->
+#### 🎭 Many hats
+A party is a person or an organization, and the role is a record per case, so one person can hold several roles.
 
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-#### <!-- TODO feature title -->
-<!-- TODO verified capability -->
+#### 🔗 Case links
+Appeal, retrial, merge and split are typed, dated links between cases.
+
+</td>
+<td width="33%" valign="top">
+
+#### ⚖️ Rulings
+Rulings can amend or overturn earlier rulings.
 
 </td>
 </tr>
 <tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-#### <!-- TODO feature title -->
-<!-- TODO verified capability -->
+#### 🏛️ Courts & panels
+Courts, chambers and judge panels with one presiding judge.
 
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-#### <!-- TODO feature title -->
-<!-- TODO verified capability -->
+#### 📄 Documents
+Documents belong to a case and keep numbered versions.
+
+</td>
+<td width="33%" valign="top">
+
+#### 🔒 Confidentiality
+Four confidentiality levels control what each role can see.
 
 </td>
 </tr>
 </table>
 
-> List only what exists in the repository. Mark anything unimplemented as **Planned**.
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1A33,30:1C3F73,70:B8902F,100:0A1A33&height=3&section=header" width="100%"/>
+<a id="architecture"></a>
+## `03` — Architecture
 
-## `03` — System Architecture
-
-<!-- TODO: explain each component and which team member owns it. -->
+A database project delivered in stages, one owner per stage:
 
 ```mermaid
 flowchart LR
-    A([Component TODO]):::start --> B[Component TODO]:::process
-    B --> C[Component TODO]:::core
-    C --> D([Component TODO]):::done
+    P1([1 · Analysis]):::p1 --> P2[2 · E-R Model]:::p2
+    P2 --> P3[3 · Logical Model]:::p3
+    P3 --> P4[4 · DDL & Rules]:::p4
+    P4 --> P5[5 · Data & Queries]:::p5
+    P5 --> P6([6 · Docs & Delivery]):::p6
 
-    classDef start fill:#0B1F3A,stroke:#B8902F,color:#FBF7EE,stroke-width:2px
-    classDef process fill:#1C3F73,stroke:#8FB0E6,color:#FBF7EE
-    classDef core fill:#8C6A1C,stroke:#F1D98B,color:#FBF7EE
-    classDef done fill:#B8902F,stroke:#E3C16F,color:#FBF7EE,stroke-width:2px
+    classDef p1 fill:#4C1D95,stroke:#C4B5FD,color:#FFFFFF
+    classDef p2 fill:#6D28D9,stroke:#DDD6FE,color:#FFFFFF
+    classDef p3 fill:#0E7490,stroke:#67E8F9,color:#FFFFFF
+    classDef p4 fill:#0891B2,stroke:#A5F3FC,color:#FFFFFF
+    classDef p5 fill:#059669,stroke:#6EE7B7,color:#FFFFFF
+    classDef p6 fill:#D97706,stroke:#FDE68A,color:#FFFFFF
 ```
 
-<!-- Replace the skeleton above with the real architecture once verified. -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1A33,30:1C3F73,70:B8902F,100:0A1A33&height=3&section=header" width="100%"/>
-
+<a id="database"></a>
 ## `04` — Database Design
 
+- **Conceptual model:** E-R diagram with every relationship written as two sentences
+- **Logical model:** relational tables in 3NF with primary and foreign keys
+- **Business rules:** enforced with `CHECK` constraints, foreign keys, a partial unique index and triggers
+- **Security:** confidentiality levels on cases and documents, mapped to roles
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
+
+## `05` — Technology
+
 <div align="center">
 
-| Layer | Summary |
-|:--|:--|
-| **Conceptual model** | <!-- TODO --> |
-| **Logical model / relational schema** | <!-- TODO --> |
-| **Primary & foreign keys** | <!-- TODO --> |
-| **Business rules** | <!-- TODO --> |
-| **Integrity constraints** | <!-- TODO --> |
-| **Security & access control** | <!-- TODO --> |
+<img src="https://img.shields.io/badge/PostgreSQL%2016-336791?style=for-the-badge&logo=postgresql&logoColor=white"/>
+<img src="https://img.shields.io/badge/SQL-4C1D95?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/PL%2FpgSQL-6D28D9?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Mermaid-FF3670?style=for-the-badge&logo=mermaid&logoColor=white"/>
 
 </div>
 
-<details>
-<summary><b>Entity-relationship diagram</b></summary>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
 
-<!-- Add only if a valid ER source exists in the repo. Do not invent relationships. -->
+<a id="setup"></a>
+## `06` — Setup
 
-</details>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1A33,30:1C3F73,70:B8902F,100:0A1A33&height=3&section=header" width="100%"/>
-
-## `05` — Technology Stack
-
-<!-- VERIFY, then add badges for technologies actually used. -->
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1A33,30:1C3F73,70:B8902F,100:0A1A33&height=3&section=header" width="100%"/>
-
-## `06` — Installation & Setup
-
-**Prerequisites:** <!-- TODO verified versions -->
-
-**1. Clone the repository**
+Requires PostgreSQL 16. Create an empty database, then run the scripts in order:
 
 ```bash
-git clone https://github.com/Alaa-Alyy/CaseSphere.git
-cd CaseSphere
+psql -d casesphere -f sql/01_schema.sql
+psql -d casesphere -f sql/02_data.sql
+psql -d casesphere -f sql/03_queries.sql > outputs/queries_out.txt
+psql -d casesphere -f sql/04_negative_tests.sql   # errors here are expected
 ```
 
-**2. Configure and run**
+<!-- VERIFY: folder paths and database name against the repository -->
 
-```bash
-# TODO: verified commands only
-```
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1A33,30:1C3F73,70:B8902F,100:0A1A33&height=3&section=header" width="100%"/>
+<a id="team"></a>
+## `07` — Team
 
-## `07` — Database Setup & Verification
+| | Member | Role |
+|:-:|:--|:--|
+| <img src="https://img.shields.io/badge/01-4C1D95?style=flat-square"/> | <!-- name --> | Analysis & Solution Document |
+| <img src="https://img.shields.io/badge/02-6D28D9?style=flat-square"/> | <!-- name --> | Conceptual Model (E-R) |
+| <img src="https://img.shields.io/badge/03-0E7490?style=flat-square"/> | <!-- name --> | Logical Model & Normalization |
+| <img src="https://img.shields.io/badge/04-0891B2?style=flat-square"/> | <!-- name --> | DDL & Business Rules |
+| <img src="https://img.shields.io/badge/05-059669?style=flat-square"/> | <!-- name --> | Data, Queries & Logging |
+| <img src="https://img.shields.io/badge/06-D97706?style=flat-square"/> | <!-- name --> | Quality, Documentation & Delivery |
 
-<!-- TODO: documented setup workflow and verification scripts, in execution order.
-     Clearly separate development/testing environments from integration environments,
-     and warn before any script that modifies data. -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1A33,30:1C3F73,70:B8902F,100:0A1A33&height=3&section=header" width="100%"/>
+## `08` — Documentation
 
-## `08` — Testing & Results
+<!-- Add links to the solution document, E-R diagram and problems log once their paths are confirmed. -->
+
+The initial design draft was produced with the help of an AI tool (Claude), as stated in the team plan.
 
 <div align="center">
 
-| Evidence | Source | Result |
-|:--|:--|:--|
-| Historical | <!-- TODO existing report --> | <!-- TODO --> |
-| Current release (V6.6.2) | <!-- TODO only what was actually executed --> | <!-- TODO --> |
-
-</div>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1A33,30:1C3F73,70:B8902F,100:0A1A33&height=3&section=header" width="100%"/>
-
-## `09` — Project Structure
-
-```text
-CaseSphere/
-├── ...        # TODO: paste a verified `tree -L 2` here
-└── README.md
-```
-
-| Folder | Purpose |
-|:--|:--|
-| <!-- TODO --> | <!-- TODO --> |
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1A33,30:1C3F73,70:B8902F,100:0A1A33&height=3&section=header" width="100%"/>
-
-## `10` — The Team
-
-<div align="center">
-
-| | Member | Focus | Key files |
-|:-:|:--|:--|:--|
-| `01` | <!-- TODO name --> | <!-- TODO --> | <!-- TODO --> |
-| `02` | <!-- TODO name --> | <!-- TODO --> | <!-- TODO --> |
-| `03` | <!-- TODO name --> | <!-- TODO --> | <!-- TODO --> |
-| `04` | <!-- TODO name --> | V6.6.2 release — <!-- TODO from release report --> | <!-- TODO --> |
-| `05` | <!-- TODO name --> | <!-- TODO --> | <!-- TODO --> |
-| `06` | <!-- TODO name --> | <!-- TODO --> | <!-- TODO --> |
-
-</div>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1A33,30:1C3F73,70:B8902F,100:0A1A33&height=3&section=header" width="100%"/>
-
-## `11` — Documentation
-
-- [Project brief](#) <!-- TODO real relative path -->
-- [Team plan](#) <!-- TODO -->
-- [V6.6.2 release report](#) <!-- TODO -->
-
-## `12` — License & Acknowledgments
-
-<!-- Add only if a LICENSE file exists or the brief names supervisors/institution. -->
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1A33,30:1C3F73,70:B8902F,100:0A1A33&height=3&section=header" width="100%"/>
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:E3C16F,45:1C3F73,100:0A1A33&height=170&section=footer&text=CaseSphere&fontSize=34&fontColor=FBF7EE&fontAlignY=68&animation=fadeIn" width="100%"/>
-
-<sub>Structured. Secure. Reliable.</sub>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:F59E0B,40:0891B2,75:4C1D95,100:1E1B4B&height=150&section=footer&text=CaseSphere&fontSize=32&fontColor=FFFFFF&fontAlignY=68&animation=fadeIn" width="100%"/>
 
 </div>
