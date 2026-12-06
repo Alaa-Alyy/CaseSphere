@@ -1,19 +1,153 @@
-# CaseSphere
+<div align="center">
 
-A relational data-modeling project for a court case registry. The project covers the conceptual E-R model, the logical 3NF model, database implementation, sample data, and queries.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1E1B4B,35:4C1D95,70:0891B2,100:F59E0B&height=300&section=header&text=CaseSphere&fontSize=88&fontColor=FFFFFF&fontAlignY=42&animation=fadeIn&desc=COURT%20CASE%20REGISTRY%20%E2%80%A2%20DATABASE%20ENGINEERING&descSize=17&descAlignY=66&descColor=FDE68A" width="100%"/>
 
-## Project materials
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=22D3EE&center=true&vCenter=true&width=760&height=60&lines=CaseSphere+%E2%80%94+Court+Case+Registry;Structured.+Secure.+Reliable.;Database+Engineering+Project;PostgreSQL-Powered+Court+Case+Management" alt="CaseSphere typing animation"/>
 
-| Work area | Main files | Purpose |
-| --- | --- | --- |
-| Person 1: analysis | [Court Registry - Analysis v4](<Court Registry - Analysis v4.docx>) | Business story, entities, relationships, rules, and design decisions. |
-| Person 2: conceptual model | [Person 2 folder](Person2/README.md) | E-R model, versioned diagrams, and the v1.3 decision handoff. |
-| Person 3: logical model | [Person 3 folder](Person3/README.md) | Relational notation, keys, 3NF review, and two normalization examples. |
+<br/>
 
-## Current handoff
+<img src="https://img.shields.io/badge/POSTGRESQL%2016-336791?style=for-the-badge&logo=postgresql&logoColor=white"/>
+<img src="https://img.shields.io/badge/E--R%20MODELLING-0891B2?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/3NF-059669?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/TEAM%20OF%206-F59E0B?style=for-the-badge&labelColor=1E1B4B"/>
 
-Person 2 v1.3 is the current working baseline for Person 3's logical model. Its assumptions still need team review. Person 3's report defines the logical relations and hands their keys and constraints to Person 4; it is not an executable SQL script. Person 4 owns the PostgreSQL DDL and database enforcement.
+<br/><br/>
 
-## Review and attribution
 
-Treat working assumptions as proposals until the team confirms them. Some project documents were prepared with AI assistance; the relevant documents disclose this, and the team should review and understand the material before presenting it, following Project Rule 3.
+</div>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
+
+<a id="about"></a>
+## `01` — About
+
+**CaseSphere** models a **court case registry** (Idea 2, *"Wearing Many Hats"*, from the course's Information Modelling brief): cases, parties, lawyers, judges, hearings, documents, rulings and appeals.
+
+> One person can be a plaintiff in one case, a witness in another and a judge in a third. Cases can be appealed, retried, merged or split, rulings can be amended or overturned, and some cases are confidential.
+
+The goal is to turn this story into an E-R model, normalized relational tables, a PostgreSQL database, sample data and queries that prove it works.
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
+
+<a id="features"></a>
+## `02` — Key Features
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+#### 🎭 Many hats
+A party is a person or an organization, and the role is a record per case, so one person can hold several roles.
+
+</td>
+<td width="33%" valign="top">
+
+#### 🔗 Case links
+Appeal, retrial, merge and split are typed, dated links between cases.
+
+</td>
+<td width="33%" valign="top">
+
+#### ⚖️ Rulings
+Rulings can amend or overturn earlier rulings.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+#### 🏛️ Courts & panels
+Courts, chambers and judge panels with one presiding judge.
+
+</td>
+<td width="33%" valign="top">
+
+#### 📄 Documents
+Documents belong to a case and keep numbered versions.
+
+</td>
+<td width="33%" valign="top">
+
+#### 🔒 Confidentiality
+Four confidentiality levels control what each role can see.
+
+</td>
+</tr>
+</table>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
+
+<a id="architecture"></a>
+## `03` — Architecture
+
+A database project delivered in stages, one owner per stage:
+
+```mermaid
+flowchart LR
+    P1([1 · Analysis]):::p1 --> P2[2 · E-R Model]:::p2
+    P2 --> P3[3 · Logical Model]:::p3
+    P3 --> P4[4 · DDL & Rules]:::p4
+    P4 --> P5[5 · Data & Queries]:::p5
+    P5 --> P6([6 · Docs & Delivery]):::p6
+
+    classDef p1 fill:#4C1D95,stroke:#C4B5FD,color:#FFFFFF
+    classDef p2 fill:#6D28D9,stroke:#DDD6FE,color:#FFFFFF
+    classDef p3 fill:#0E7490,stroke:#67E8F9,color:#FFFFFF
+    classDef p4 fill:#0891B2,stroke:#A5F3FC,color:#FFFFFF
+    classDef p5 fill:#059669,stroke:#6EE7B7,color:#FFFFFF
+    classDef p6 fill:#D97706,stroke:#FDE68A,color:#FFFFFF
+```
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
+
+<a id="database"></a>
+## `04` — Database Design
+
+- **Conceptual model:** E-R diagram with every relationship written as two sentences
+- **Logical model:** relational tables in 3NF with primary and foreign keys
+- **Business rules:** enforced with `CHECK` constraints, foreign keys, a partial unique index and triggers
+- **Security:** confidentiality levels on cases and documents, mapped to roles
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
+
+## `05` — Technology
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/PostgreSQL%2016-336791?style=for-the-badge&logo=postgresql&logoColor=white"/>
+<img src="https://img.shields.io/badge/SQL-4C1D95?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/PL%2FpgSQL-6D28D9?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Mermaid-FF3670?style=for-the-badge&logo=mermaid&logoColor=white"/>
+
+</div>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
+
+<a id="setup"></a>
+## `06` — Setup
+
+Requires PostgreSQL 16. Create an empty database, then run the scripts in order:
+
+```bash
+psql -d casesphere -f sql/01_schema.sql
+psql -d casesphere -f sql/02_data.sql
+psql -d casesphere -f sql/03_queries.sql > outputs/queries_out.txt
+psql -d casesphere -f sql/04_negative_tests.sql   # errors here are expected
+```
+
+<!-- VERIFY: folder paths and database name against the repository -->
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1E1B4B,30:4C1D95,65:0891B2,100:F59E0B&height=3&section=header" width="100%"/>
+
+<a id="team"></a>
+## `07` — Team
+
+| | Member | Role |
+|:-:|:--|:--|
+| <img src="https://img.shields.io/badge/01-4C1D95?style=flat-square"/> | Malak Adel | Analysis & Solution Document |
+| <img src="https://img.shields.io/badge/02-6D28D9?style=flat-square"/> | Rahma | Conceptual Model (E-R) |
+| <img src="https://img.shields.io/badge/03-0E7490?style=flat-square"/> | Aya | Logical Model & Normalization |
+| <img src="https://img.shields.io/badge/04-0891B2?style=flat-square"/> | Omnya | DDL & Business Rules |
+| <img src="https://img.shields.io/badge/05-059669?style=flat-square"/> | Malak | Data, Queries & Logging |
+| <img src="https://img.shields.io/badge/06-D97706?style=flat-square"/> | Yasmin | Quality, Documentation & Delivery |
+
