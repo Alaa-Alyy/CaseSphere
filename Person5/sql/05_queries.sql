@@ -122,13 +122,54 @@ GROUP BY rt.role_code
 ORDER BY visible_cases, rt.role_code;
 
 -- Q8: documents a LAWYER may see vs a WITNESS may see
+-- a document is visible to a role only when that role is permitted for
+-- both the case's confidentiality level and the document's own level
+-- (BR11), and only in cases where someone actually holds that role,
+-- matching fn_can_access_case()'s per-case check rather than the
+-- abstract role_access matrix alone
 
+WITH witness_cases AS (
+    SELECT DISTINCT cp.case_id
+    FROM case_participant cp
+    JOIN role_type rt ON rt.role_type_id = cp.role_type_id
+    WHERE rt.role_code = 'WITNESS'
+),
+lawyer_cases AS (
+    SELECT DISTINCT cp.case_id
+    FROM representation rep
+    JOIN case_participant cp ON cp.participant_id = rep.participant_id
+)
 SELECT
-    rt.role_code,
+    'WITNESS'::varchar AS role_code,
     COUNT(DISTINCT d.document_id) AS visible_documents
-FROM role_type rt
-JOIN role_access ra ON ra.role_type_id = rt.role_type_id
-JOIN document d ON d.confidentiality_level_id = ra.confidentiality_level_id
-WHERE rt.role_code IN ('LAWYER', 'WITNESS')
-GROUP BY rt.role_code
-ORDER BY rt.role_code;
+FROM document d
+JOIN court_case cc ON cc.case_id = d.case_id
+WHERE d.case_id IN (SELECT case_id FROM witness_cases)
+  AND EXISTS (
+      SELECT 1 FROM role_access ra
+      JOIN role_type rt ON rt.role_type_id = ra.role_type_id
+      WHERE rt.role_code = 'WITNESS' AND ra.confidentiality_level_id = cc.confidentiality_level_id
+  )
+  AND EXISTS (
+      SELECT 1 FROM role_access ra
+      JOIN role_type rt ON rt.role_type_id = ra.role_type_id
+      WHERE rt.role_code = 'WITNESS' AND ra.confidentiality_level_id = d.confidentiality_level_id
+  )
+UNION ALL
+SELECT
+    'LAWYER'::varchar AS role_code,
+    COUNT(DISTINCT d.document_id) AS visible_documents
+FROM document d
+JOIN court_case cc ON cc.case_id = d.case_id
+WHERE d.case_id IN (SELECT case_id FROM lawyer_cases)
+  AND EXISTS (
+      SELECT 1 FROM role_access ra
+      JOIN role_type rt ON rt.role_type_id = ra.role_type_id
+      WHERE rt.role_code = 'LAWYER' AND ra.confidentiality_level_id = cc.confidentiality_level_id
+  )
+  AND EXISTS (
+      SELECT 1 FROM role_access ra
+      JOIN role_type rt ON rt.role_type_id = ra.role_type_id
+      WHERE rt.role_code = 'LAWYER' AND ra.confidentiality_level_id = d.confidentiality_level_id
+  )
+ORDER BY role_code;
