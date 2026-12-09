@@ -148,6 +148,6 @@ psql -d casesphere -f sql/04_negative_tests.sql   # errors here are expected
 | <img src="https://img.shields.io/badge/02-6D28D9?style=flat-square"/> | Rahma | Conceptual Model (E-R) |
 | <img src="https://img.shields.io/badge/03-0E7490?style=flat-square"/> | Aya | Logical Model & Normalization |
 | <img src="https://img.shields.io/badge/04-0891B2?style=flat-square"/> | Omnya | DDL & Business Rules |
-| <img src="https://img.shields.io/badge/05-059669?style=flat-square"/> | Malak | Data, Queries & Logging |
+| <img src="https://img.shields.io/badge/05-059669?style=flat-square"/> | Alaa | Data, Queries & Logging |
 | <img src="https://img.shields.io/badge/06-D97706?style=flat-square"/> | Yasmin | Quality, Documentation & Delivery |
 
