@@ -1,5 +1,4 @@
-﻿=== 12/09/2026 21:41:40 ===
-DROP DATABASE
+﻿DROP DATABASE
 CREATE DATABASE
 SET
 BEGIN
@@ -273,7 +272,7 @@ INSERT 0 8
 INSERT 0 15
 COMMIT
 BEGIN
-INSERT 0 38
+INSERT 0 40
 COMMIT
 BEGIN
 INSERT 0 4
@@ -289,8 +288,8 @@ INSERT 0 1
 INSERT 0 1
 INSERT 0 1
 INSERT 0 1
-INSERT 0 9
-INSERT 0 9
+INSERT 0 10
+INSERT 0 10
 INSERT 0 15
 INSERT 0 3
 INSERT 0 5
@@ -299,14 +298,15 @@ COMMIT
 ---------------+----------------+-------+-------------------------------
  Karim Adel    |              3 |     8 | JUDGE, PLAINTIFF, WITNESS
  Mostafa Lotfy |              3 |     3 | DEFENDANT, PLAINTIFF, WITNESS
+ Reem Shawky   |              3 |     2 | DEFENDANT, PLAINTIFF, WITNESS
  Sara Ibrahim  |              3 |     5 | DEFENDANT, PLAINTIFF, WITNESS
  Ahmed Nabil   |              2 |     4 | APPELLANT, DEFENDANT
  Dalia Mostafa |              2 |     3 | DEFENDANT, PLAINTIFF
+ Hany Tawfik   |              2 |     3 | LAWYER, WITNESS
  Mona Hassan   |              2 |     3 | PLAINTIFF, RESPONDENT
- Reem Shawky   |              2 |     2 | DEFENDANT, PLAINTIFF
  Yasmin Adly   |              2 |     3 | PLAINTIFF, WITNESS
  Youssef Gamal |              2 |     2 | PLAINTIFF, WITNESS
-(9 rows)
+(10 rows)
 
  depth | case_number  
 -------+--------------
@@ -352,7 +352,7 @@ COMMIT
 
  role_code | visible_documents 
 -----------+-------------------
- LAWYER    |                 3
- WITNESS   |                 2
+ LAWYER    |                 4
+ WITNESS   |                 3
 (2 rows)
 

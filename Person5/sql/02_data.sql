@@ -287,6 +287,9 @@ INSERT INTO case_participant (case_id, party_id, role_type_id, start_date) VALUE
   ((SELECT case_id FROM court_case WHERE case_number = '2024/COM/011'),
    (SELECT party_id FROM person WHERE national_id = 'NID-007'),
    (SELECT role_type_id FROM role_type WHERE role_code = 'DEFENDANT'), '2024-03-01'),
+  ((SELECT case_id FROM court_case WHERE case_number = '2024/COM/011'),
+   (SELECT party_id FROM person WHERE national_id = 'NID-009'),
+   (SELECT role_type_id FROM role_type WHERE role_code = 'WITNESS'), '2024-03-01'),
 
   ((SELECT case_id FROM court_case WHERE case_number = '2024/COM/012'),
    (SELECT party_id FROM organization WHERE registration_no = 'REG-001'),
@@ -355,6 +358,9 @@ INSERT INTO case_participant (case_id, party_id, role_type_id, start_date) VALUE
   ((SELECT case_id FROM court_case WHERE case_number = '2024/ADM/041'),
    (SELECT party_id FROM person WHERE national_id = 'NID-011'),
    (SELECT role_type_id FROM role_type WHERE role_code = 'DEFENDANT'), '2024-09-20'),
+  ((SELECT case_id FROM court_case WHERE case_number = '2024/ADM/041'),
+   (SELECT party_id FROM person WHERE national_id = 'NID-015'),
+   (SELECT role_type_id FROM role_type WHERE role_code = 'WITNESS'), '2024-09-22'),
 
   ((SELECT case_id FROM court_case WHERE case_number = '2024/COM/014'),
    (SELECT party_id FROM organization WHERE registration_no = 'REG-001'),
@@ -398,10 +404,10 @@ INSERT INTO representation (participant_id, lawyer_id, start_date) VALUES
 INSERT INTO hearing (case_id, panel_id, scheduled_at, status, hearing_outcome_id) VALUES
   ((SELECT case_id FROM court_case WHERE case_number = '2024/CIV/001'),
    (SELECT panel_id FROM panel WHERE chamber_id = (SELECT chamber_id FROM chamber WHERE chamber_name = 'Civil Chamber I')),
-   '2024-05-15 10:00:00+02', 'HELD', (SELECT hearing_outcome_id FROM hearing_outcome WHERE outcome_code = 'GRANTED')),
+   '2024-02-01 10:00:00+02', 'HELD', (SELECT hearing_outcome_id FROM hearing_outcome WHERE outcome_code = 'GRANTED')),
   ((SELECT case_id FROM court_case WHERE case_number = '2024/COM/010'),
    (SELECT panel_id FROM panel WHERE chamber_id = (SELECT chamber_id FROM chamber WHERE chamber_name = 'Commercial Chamber I')),
-   '2024-06-01 11:00:00+02', 'HELD', (SELECT hearing_outcome_id FROM hearing_outcome WHERE outcome_code = 'DISMISSED')),
+   '2024-04-15 11:00:00+02', 'HELD', (SELECT hearing_outcome_id FROM hearing_outcome WHERE outcome_code = 'DISMISSED')),
   ((SELECT case_id FROM court_case WHERE case_number = '2025/CIV/050'),
    (SELECT panel_id FROM panel WHERE chamber_id = (SELECT chamber_id FROM chamber WHERE chamber_name = 'Appeal Civil Chamber')),
    '2025-04-01 09:00:00+02', 'HELD', (SELECT hearing_outcome_id FROM hearing_outcome WHERE outcome_code = 'GRANTED')),
@@ -443,15 +449,15 @@ INSERT INTO hearing (case_id, panel_id, scheduled_at, status, hearing_outcome_id
    '2024-11-01 10:00:00+02', 'CANCELLED', NULL);
 
 INSERT INTO hearing_postponement (hearing_id, postponement_no, postponed_from, new_date, reason, decision_date) VALUES
-  ((SELECT hearing_id FROM hearing WHERE case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/CIV/001') AND scheduled_at = '2024-05-15 10:00:00+02'),
+  ((SELECT hearing_id FROM hearing WHERE case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/CIV/001')),
    1, '2024-02-01 10:00:00+02', '2024-03-01 10:00:00+02', 'Judge illness', '2024-01-25'),
-  ((SELECT hearing_id FROM hearing WHERE case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/CIV/001') AND scheduled_at = '2024-05-15 10:00:00+02'),
+  ((SELECT hearing_id FROM hearing WHERE case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/CIV/001')),
    2, '2024-03-01 10:00:00+02', '2024-04-01 10:00:00+02', 'Missing documents', '2024-02-25'),
-  ((SELECT hearing_id FROM hearing WHERE case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/CIV/001') AND scheduled_at = '2024-05-15 10:00:00+02'),
+  ((SELECT hearing_id FROM hearing WHERE case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/CIV/001')),
    3, '2024-04-01 10:00:00+02', '2024-05-15 10:00:00+02', 'Defendant request', '2024-03-28'),
-  ((SELECT hearing_id FROM hearing WHERE case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/COM/010') AND scheduled_at = '2024-06-01 11:00:00+02'),
+  ((SELECT hearing_id FROM hearing WHERE case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/COM/010')),
    1, '2024-04-15 11:00:00+02', '2024-05-01 11:00:00+02', 'Lawyer unavailable', '2024-04-10'),
-  ((SELECT hearing_id FROM hearing WHERE case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/COM/010') AND scheduled_at = '2024-06-01 11:00:00+02'),
+  ((SELECT hearing_id FROM hearing WHERE case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/COM/010')),
    2, '2024-05-01 11:00:00+02', '2024-06-01 11:00:00+02', 'Additional evidence requested', '2024-04-28');
 
 COMMIT;
@@ -567,7 +573,8 @@ INSERT INTO document (case_id, document_no, title, document_type_id, confidentia
    (SELECT confidentiality_level_id FROM confidentiality_level WHERE level_code = 'PUBLIC'),
    (SELECT participant_id FROM case_participant
       WHERE case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/ADM/041')
-        AND party_id = (SELECT party_id FROM person WHERE national_id = 'NID-015'))),
+        AND party_id = (SELECT party_id FROM person WHERE national_id = 'NID-015')
+        AND role_type_id = (SELECT role_type_id FROM role_type WHERE role_code = 'PLAINTIFF'))),
   ((SELECT case_id FROM court_case WHERE case_number = '2024/COM/014'),
    'DOC-012', 'Supply Agreement',
    (SELECT document_type_id FROM document_type WHERE type_code = 'CONTRACT'),
@@ -595,7 +602,14 @@ INSERT INTO document (case_id, document_no, title, document_type_id, confidentia
    (SELECT confidentiality_level_id FROM confidentiality_level WHERE level_code = 'PUBLIC'),
    (SELECT participant_id FROM case_participant
       WHERE case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/CIV/002')
-        AND party_id = (SELECT party_id FROM person WHERE national_id = 'NID-014')));
+        AND party_id = (SELECT party_id FROM person WHERE national_id = 'NID-014'))),
+  ((SELECT case_id FROM court_case WHERE case_number = '2024/CIV/001'),
+   'DOC-016', 'Witness Protection Statement',
+   (SELECT document_type_id FROM document_type WHERE type_code = 'EVIDENCE'),
+   (SELECT confidentiality_level_id FROM confidentiality_level WHERE level_code = 'CONFIDENTIAL'),
+   (SELECT participant_id FROM case_participant
+      WHERE case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/CIV/001')
+        AND party_id = (SELECT party_id FROM person WHERE national_id = 'NID-006')));
 
 INSERT INTO document_version (document_id, version_no, created_by_person_id) VALUES
   ((SELECT document_id FROM document WHERE document_no = 'DOC-007' AND case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/CRIM/050')),
@@ -615,7 +629,9 @@ INSERT INTO document_version (document_id, version_no, created_by_person_id) VAL
   ((SELECT document_id FROM document WHERE document_no = 'DOC-014' AND case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/CIV/002')),
    1, (SELECT party_id FROM person WHERE national_id = 'NID-010')),
   ((SELECT document_id FROM document WHERE document_no = 'DOC-015' AND case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/CIV/002')),
-   1, (SELECT party_id FROM person WHERE national_id = 'NID-010'));
+   1, (SELECT party_id FROM person WHERE national_id = 'NID-010')),
+  ((SELECT document_id FROM document WHERE document_no = 'DOC-016' AND case_id = (SELECT case_id FROM court_case WHERE case_number = '2024/CIV/001')),
+   1, (SELECT party_id FROM person WHERE national_id = 'NID-002'));
 
 INSERT INTO ruling (case_id, panel_id, ruling_type_id, summary, document_id) VALUES
   ((SELECT case_id FROM court_case WHERE case_number = '2024/CIV/001'),

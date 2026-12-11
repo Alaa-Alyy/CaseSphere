@@ -2,14 +2,15 @@
 ---------------+----------------+-------+-------------------------------
  Karim Adel    |              3 |     8 | JUDGE, PLAINTIFF, WITNESS
  Mostafa Lotfy |              3 |     3 | DEFENDANT, PLAINTIFF, WITNESS
+ Reem Shawky   |              3 |     2 | DEFENDANT, PLAINTIFF, WITNESS
  Sara Ibrahim  |              3 |     5 | DEFENDANT, PLAINTIFF, WITNESS
  Ahmed Nabil   |              2 |     4 | APPELLANT, DEFENDANT
  Dalia Mostafa |              2 |     3 | DEFENDANT, PLAINTIFF
+ Hany Tawfik   |              2 |     3 | LAWYER, WITNESS
  Mona Hassan   |              2 |     3 | PLAINTIFF, RESPONDENT
- Reem Shawky   |              2 |     2 | DEFENDANT, PLAINTIFF
  Yasmin Adly   |              2 |     3 | PLAINTIFF, WITNESS
  Youssef Gamal |              2 |     2 | PLAINTIFF, WITNESS
-(9 rows)
+(10 rows)
 
  depth | case_number  
 -------+--------------
@@ -55,7 +56,7 @@
 
  role_code | visible_documents 
 -----------+-------------------
- LAWYER    |                 3
- WITNESS   |                 2
+ LAWYER    |                 4
+ WITNESS   |                 3
 (2 rows)
 

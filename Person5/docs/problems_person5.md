@@ -60,3 +60,46 @@ appeared in the original sample.
 **What we learned:** "enough awkward cases" and "the stated minimum row count" are two separate
 requirements; satisfying one does not guarantee the other, so both need to be checked explicitly
 against the handoff document, not estimated by eye.
+
+## P5-4: sample data still had four untested scenarios after the first review round
+
+**What happened:** A second, more detailed team audit found four remaining gaps that the first
+round of fixes had not covered:
+1. `hearing.scheduled_at` for 2024/CIV/001 and 2024/COM/010 held the last postponed-to date
+   instead of the original scheduled date, contradicting decision D-O10 (the hearing keeps its
+   original date; each postponement records the move separately via `postponed_from`/`new_date`).
+2. No lawyer in the sample ever also appeared as a witness, so the data never exercised a person
+   holding two unrelated roles across different cases in the specific LAWYER/WITNESS combination
+   Q1 and Q8 both care about.
+3. No person held two different roles within the *same* case, even though the schema's
+   `case_participant` unique constraint (`case_id, party_id, role_type_id, start_date`) clearly
+   permits it.
+4. Q8's WITNESS branch was never tested for the "case is visible, but this particular document
+   is not" direction of BR11 - every witness-visible case only ever had PUBLIC documents in it.
+
+**Why:** the first round of fixes focused on satisfying the row-count target and fixing Q8's
+join logic, not on auditing every scenario the handoff's decisions (D-O10, D7) and BR11 actually
+require sample data to demonstrate. A query or trigger being written correctly is not the same
+as the sample data proving it is correct.
+
+**How it was fixed:**
+1. Changed `hearing.scheduled_at` to the original date for both hearings (2024-02-01 for
+   2024/CIV/001, 2024-04-15 for 2024/COM/010) and simplified the `hearing_postponement` lookups
+   to match by `case_id` alone instead of by the now-stale `scheduled_at` value.
+2. Added Hany Tawfik (NID-009, lawyer BAR-001) as a WITNESS participant in 2024/COM/011, a case
+   where he does not represent anyone.
+3. Added Reem Shawky (NID-015) as a WITNESS participant in 2024/ADM/041, the same case where she
+   is already the PLAINTIFF.
+4. Added DOC-016, a CONFIDENTIAL document filed in 2024/CIV/001 (a PUBLIC case that already has
+   two witnesses), so the WITNESS branch of Q8 now has a document it correctly excludes while
+   still counting the case itself as visible.
+
+Each fix changed the expected results of Q1 and/or Q8; `docs/manual_calculations.md` was
+re-derived by hand for both queries before the rebuild, and the rebuild's actual output was
+checked against that hand-derivation, not the other way around.
+
+**What we learned:** a review that says "the logic is correct" and a review that says "the data
+proves the logic is correct" are different checks, and passing the first does not imply passing
+the second. Each documented decision or business rule (D-O10, D7, BR11) is worth re-reading
+specifically to ask "does our sample data contain a row where this rule's two possible outcomes
+would actually differ?" rather than just "does the query/trigger implement it?".
